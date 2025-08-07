@@ -1,119 +1,342 @@
-# Try again to create the deployable React project with placeholder for Home.jsx content
-react_code = """
-import React, { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapur Hijau: Sayuran Berkualitas untuk Hidup Sehat</title>
+    <!-- Tailwind CSS CDN untuk styling yang cepat dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font "Inter" untuk tipografi yang modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Warna latar belakang terang */
+        }
+        /* Styling kustom untuk efek hover pada tombol */
+        .btn-primary {
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #36a36c; /* Warna hijau sedikit lebih gelap saat hover */
+            transform: translateY(-2px); /* Efek naik sedikit saat hover */
+        }
+        .card-product {
+            transition: transform 0.3s ease;
+        }
+        .card-product:hover {
+            transform: translateY(-5px); /* Efek naik sedikit saat hover pada kartu produk */
+        }
+        /* Styling untuk bagian hero dengan gambar latar belakang */
+        .hero-section {
+            background-image: url('https://placehold.co/1920x800/22c55e/ffffff?text=Sayuran+Segar+Dapur+Hijau'); /* Gambar placeholder sayuran */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
 
-export default function Home() {
-  const [cart, setCart] = useState([]);
-  const [showCheckout, setShowCheckout] = useState(false);
-  const [form, setForm] = useState({ name: "", phone: "", address: "" });
-
-  const handleAddToCart = (item) => {
-    setCart([...cart, item]);
-    alert(`${item} ditambahkan ke keranjang!`);
-  };
-
-  const handleOrder = () => {
-    alert("Pesanan berhasil dikirim! Kami akan segera menghubungi Anda.");
-    setCart([]);
-    setShowCheckout(false);
-    setForm({ name: "", phone: "", address: "" });
-  };
-
-  return (
-    <main className="min-h-screen bg-green-50 text-gray-800">
-      <section className="p-8 text-center bg-green-100">
-        <h1 className="text-4xl font-bold mb-4">Dapur Hijau</h1>
-        <p className="text-lg max-w-2xl mx-auto">
-          Menyediakan berbagai sayuran segar langsung dari petani lokal ke dapur Anda.
-        </p>
-        <Button className="mt-6" onClick={() => window.scrollTo(0, 600)}>Lihat Produk</Button>
-      </section>
-
-      <section className="p-8 bg-white">
-        <h2 className="text-2xl font-semibold mb-4">Tentang Kami</h2>
-        <p>
-          Dapur Hijau adalah penyedia sayuran segar yang berkomitmen untuk mendukung petani lokal
-          dan menyediakan bahan makanan sehat untuk keluarga Indonesia.
-        </p>
-      </section>
-
-      <section className="p-8 bg-green-50" id="produk">
-        <h2 className="text-2xl font-semibold mb-6">Produk Sayuran</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {["Bayam", "Kangkung", "Sawi", "Tomat", "Cabai", "Selada"].map((sayur) => (
-            <Card key={sayur}>
-              <CardContent className="p-4">
-                <h3 className="text-lg font-bold mb-2">{sayur}</h3>
-                <p>Sayuran segar siap kirim setiap hari.</p>
-                <Button className="mt-4 w-full" onClick={() => handleAddToCart(sayur)}>Tambah ke Keranjang</Button>
-              </CardContent>
-            </Card>
-          ))}
+    <!-- Header dan Navigasi -->
+    <header class="bg-white shadow-sm py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <!-- Logo Dapur Hijau -->
+            <a href="#" class="text-2xl font-bold text-green-600">Dapur Hijau</a>
+            <!-- Navigasi Utama -->
+            <nav class="hidden md:flex space-x-6">
+                <a href="#beranda" class="text-gray-600 hover:text-green-600 font-medium">Beranda</a>
+                <a href="#produk" class="text-gray-600 hover:text-green-600 font-medium">Produk</a>
+                <a href="#tentang-kami" class="text-gray-600 hover:text-green-600 font-medium">Tentang Kami</a>
+                <a href="#kontak" class="text-gray-600 hover:text-green-600 font-medium">Kontak</a>
+            </nav>
+            <!-- Tombol untuk mobile (hamburger menu) - tidak fungsional di sini, hanya visual -->
+            <button class="md:hidden text-gray-600 hover:text-green-600 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
         </div>
-        {cart.length > 0 && (
-          <div className="mt-10 text-center">
-            <h3 className="text-xl font-semibold mb-4">Keranjang ({cart.length} item)</h3>
-            <Button onClick={() => setShowCheckout(true)}>Lanjut ke Checkout</Button>
-          </div>
-        )}
-      </section>
+    </header>
 
-      {showCheckout && (
-        <section className="p-8 bg-white">
-          <h2 className="text-2xl font-semibold mb-4">Checkout</h2>
-          <div className="max-w-md mx-auto space-y-4">
-            <Input placeholder="Nama Lengkap" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-            <Input placeholder="No. Telepon / WhatsApp" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-            <Input placeholder="Alamat Lengkap" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} />
-            <Button className="w-full" onClick={handleOrder}>Kirim Pesanan</Button>
-          </div>
-        </section>
-      )}
-
-      <section className="p-8 bg-white">
-        <h2 className="text-2xl font-semibold mb-4">Cara Pemesanan</h2>
-        <ol className="list-decimal list-inside space-y-2">
-          <li>Pilih produk sayuran yang diinginkan</li>
-          <li>Klik tombol "Tambah ke Keranjang"</li>
-          <li>Isi formulir checkout</li>
-          <li>Tunggu sayuran segar sampai ke rumah Anda!</li>
-        </ol>
-      </section>
-
-      <section className="p-8 bg-green-50">
-        <h2 className="text-2xl font-semibold mb-6">Testimoni Pelanggan</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <Card><CardContent className="p-4"><p>"Sayurannya segar dan pengirimannya cepat. Terima kasih Dapur Hijau!"</p><p className="text-sm text-gray-500 mt-2">- Ibu Rina, Bandung</p></CardContent></Card>
-          <Card><CardContent className="p-4"><p>"Saya langganan tiap minggu. Lebih sehat dan praktis!"</p><p className="text-sm text-gray-500 mt-2">- Bapak Andi, Jakarta</p></CardContent></Card>
+    <!-- Bagian Hero -->
+    <section id="beranda" class="hero-section text-white py-20 md:py-32 lg:py-48 flex items-center justify-center text-center">
+        <div class="bg-black bg-opacity-50 p-8 rounded-lg max-w-3xl mx-4">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
+                Dapur Hijau: Kesegaran Langsung dari Petani
+            </h1>
+            <p class="text-lg md:text-xl mb-8">
+                Dapatkan sayuran organik berkualitas tinggi, panen setiap hari, dan siap diantar ke dapur Anda.
+            </p>
+            <a href="#produk" class="btn-primary bg-green-600 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-lg hover:shadow-xl">
+                Belanja Sekarang
+            </a>
         </div>
-      </section>
+    </section>
 
-      <section className="p-8 bg-white text-center">
-        <h2 className="text-2xl font-semibold mb-4">Kontak Kami</h2>
-        <p>Email: info@dapurhijau.id | WhatsApp: 0812-3456-7890</p>
-        <p className="mt-2">Alamat: Jl. Sehat No. 123, Bandung</p>
-      </section>
+    <!-- Bagian Mengapa Memilih Dapur Hijau -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12">Mengapa Memilih Dapur Hijau?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Keunggulan 1 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+                    <div class="text-green-600 mb-4">
+                        <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Sayuran Segar Setiap Hari</h3>
+                    <p class="text-gray-600">Kami bekerja sama langsung dengan petani lokal untuk memastikan sayuran yang Anda terima adalah yang paling segar.</p>
+                </div>
+                <!-- Keunggulan 2 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+                    <div class="text-green-600 mb-4">
+                        <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.001 12.001 0 002.92 12c0 2.895 1.191 5.518 3.102 7.379L12 22l5.978-4.621c1.911-1.861 3.102-4.484 3.102-7.379 0-2.895-1.191-5.518-3.102-7.379z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Organik dan Bebas Pestisida</h3>
+                    <p class="text-gray-600">Komitmen kami adalah menyediakan sayuran yang aman, sehat, dan bebas dari bahan kimia berbahaya.</p>
+                </div>
+                <!-- Keunggulan 3 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+                    <div class="text-green-600 mb-4">
+                        <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Praktis dan Cepat</h3>
+                    <p class="text-gray-600">Pesan online, kami antar sampai depan pintu Anda. Hemat waktu, tanpa perlu ke pasar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-      <footer className="p-4 bg-green-100 text-center text-sm text-gray-600">
-        &copy; 2025 Dapur Hijau. All rights reserved.
-      </footer>
-    </main>
-  );
-}
-"""
+    <!-- Bagian Produk Unggulan -->
+    <section id="produk" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-8">Produk Unggulan Kami</h2>
+            <p class="text-lg text-gray-700 mb-8 max-w-3xl mx-auto">
+                Kami melayani pembelian dalam jumlah besar untuk kebutuhan bisnis atau industri Anda.
+                Minimal pembelian adalah **50 kg hingga 1 ton**. Untuk informasi lebih lanjut mengenai harga grosir dan pengiriman, silakan hubungi kami.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Produk: Sawi Putih -->
+                <div class="card-product bg-white p-6 rounded-lg shadow-md hover:shadow-xl flex flex-col items-center">
+                    <img src="https://images.unsplash.com/photo-1579737976694-0f2d4f2b1d31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjVlMjJ8MHwxfHNlYXJjaHwxfHxuYXBhJTIwY2FiYmFnZXxlbnwwfHx8fDE2NzgyNTc2ODg&ixlib=rb-4.0.3&q=80&w=400" alt="Sawi Putih" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Sawi Putih (Organik)</h3>
+                    <p class="text-green-600 font-bold text-lg mb-4">Harga per kg</p>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Detail Produk
+                    </button>
+                </div>
+                <!-- Produk: Kubis -->
+                <div class="card-product bg-white p-6 rounded-lg shadow-md hover:shadow-xl flex flex-col items-center">
+                    <img src="https://images.unsplash.com/photo-1596796332840-0259b1e9f1e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjVlMjJ8MHwxfHNlYXJjaHwxfHxjYWJiYWdlfGVufDB8fHx8MTY3ODU0MjQxNg&ixlib=rb-4.0.3&q=80&w=400" alt="Kubis" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Kubis (Organik)</h3>
+                    <p class="text-green-600 font-bold text-lg mb-4">Harga per kg</p>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Detail Produk
+                    </button>
+                </div>
+                <!-- Produk: Wortel -->
+                <div class="card-product bg-white p-6 rounded-lg shadow-md hover:shadow-xl flex flex-col items-center">
+                    <img src="https://images.unsplash.com/photo-1596796332840-0259b1e9f1e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjVlMjJ8MHwxfHNlYXJjaHwxfHxjYXJyb3RzfGVufDB8fHx8MTY3ODU0MjQxNg&ixlib=rb-4.0.3&q=80&w=400" alt="Wortel Segar" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Wortel Segar (Organik)</h3>
+                    <p class="text-green-600 font-bold text-lg mb-4">Harga per kg</p>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Detail Produk
+                    </button>
+                </div>
+                <!-- Produk: Sawi Hijau -->
+                <div class="card-product bg-white p-6 rounded-lg shadow-md hover:shadow-xl flex flex-col items-center">
+                    <img src="https://images.unsplash.com/photo-1590479701772-91129f1b6f0e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjVlMjJ8MHwxfHNlYXJjaHwxfHxtdXN0YXJkJTIwZ3JlZW5zfGVufDB8fHx8MTY3ODU0MjU1Mg&ixlib=rb-4.0.3&q=80&w=400" alt="Sawi Hijau" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Sawi Hijau (Organik)</h3>
+                    <p class="text-green-600 font-bold text-lg mb-4">Harga per ikat</p>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Detail Produk
+                    </button>
+                </div>
+                <!-- Produk: Buncis -->
+                <div class="card-product bg-white p-6 rounded-lg shadow-md hover:shadow-xl flex flex-col items-center">
+                    <img src="https://images.unsplash.com/photo-1590479701772-91129f1b6f0e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjVlMjJ8MHwxfHNlYXJjaHwxfHxncmVlbiUyMGJlYW5zfGVufDB8fHx8MTY3ODU0MjU1Mg&ixlib=rb-4.0.3&q=80&w=400" alt="Buncis" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Buncis (Organik)</h3>
+                    <p class="text-green-600 font-bold text-lg mb-4">Harga per kg</p>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Detail Produk
+                    </button>
+                </div>
+                <!-- Produk: Brokoli -->
+                <div class="card-product bg-white p-6 rounded-lg shadow-md hover:shadow-xl flex flex-col items-center">
+                    <img src="https://images.unsplash.com/photo-1587393853177-33887c2b6e16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjVlMjJ8MHwxfHNlYXJjaHwxfHxiaXJkcyUyMGJyb2Njb2xpJTIwY2F1bGlmbG93ZXJ8ZW58MHx8fHwxNjc4NTQyNjA4&ixlib=rb-4.0.3&q=80&w=400" alt="Brokoli" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Brokoli (Organik)</h3>
+                    <p class="text-green-600 font-bold text-lg mb-4">Harga per kg</p>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Detail Produk
+                    </button>
+                </div>
+                <!-- Produk: Bayam -->
+                <div class="card-product bg-white p-6 rounded-lg shadow-md hover:shadow-xl flex flex-col items-center">
+                    <img src="https://images.unsplash.com/photo-1607616169977-508544c92b23?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjVlMjJ8MHwxfHNlYXJjaHwxfHxzcGluYWNoJTIwbGVhdmVzfGVufDB8fHx8MTY3ODU0MjI0MQ&ixlib=rb-4.0.3&q=80&w=400" alt="Bayam Segar" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Bayam Segar (Organik)</h3>
+                    <p class="text-green-600 font-bold text-lg mb-4">Harga per ikat</p>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Detail Produk
+                    </button>
+                </div>
+                <!-- Produk: Kangkung -->
+                <div class="card-product bg-white p-6 rounded-lg shadow-md hover:shadow-xl flex flex-col items-center">
+                    <img src="https://images.unsplash.com/photo-1610660205886-f6b6e4e5b4b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjVlMjJ8MHwxfHNlYXJjaHwxfHxhcXVhdGljJTIwc3BpbmFjaHxlbnwwfHx8fDE2NzgyNTc3NDg&ixlib=rb-4.0.3&q=80&w=400" alt="Kangkung" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Kangkung (Organik)</h3>
+                    <p class="text-green-600 font-bold text-lg mb-4">Harga per ikat</p>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Detail Produk
+                    </button>
+                </div>
+                <!-- Produk: Timun Sayur -->
+                <div class="card-product bg-white p-6 rounded-lg shadow-md hover:shadow-xl flex flex-col items-center">
+                    <img src="https://images.unsplash.com/photo-1589998165506-d1f2b2c4e2b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjVlMjJ8MHwxfHNlYXJjaHwxfHxjY3VjdW1iZXJzfGVufDB8fHx8MTY3ODU0Mjc3MQ&ixlib=rb-4.0.3&q=80&w=400" alt="Timun Sayur" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Timun Sayur (Organik)</h3>
+                    <p class="text-green-600 font-bold text-lg mb-4">Harga per kg</p>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Detail Produk
+                    </button>
+                </div>
+                <!-- Produk: Tomat -->
+                <div class="card-product bg-white p-6 rounded-lg shadow-md hover:shadow-xl flex flex-col items-center">
+                    <img src="https://images.unsplash.com/photo-1591557008711-b1e7f3a8b4b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjVlMjJ8MHwxfHNlYXJjaHwxfHxjY2hlcnJ5JTIwdG9tYXRvZXN8ZW58MHx8fHwxNjc4NTQyMzQ1&ixlib=rb-4.0.3&q=80&w=400" alt="Tomat" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Tomat (Organik)</h3>
+                    <p class="text-green-600 font-bold text-lg mb-4">Harga per kg</p>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Detail Produk
+                    </button>
+                </div>
+                <!-- Produk: Cabe Keriting Merah -->
+                <div class="card-product bg-white p-6 rounded-lg shadow-md hover:shadow-xl flex flex-col items-center">
+                    <img src="https://images.unsplash.com/photo-1587393853177-33887c2b6e16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjVlMjJ8MHwxfHNlYXJjaHwxfHxyZWQlMjBjaGlsbGklMjBwZXBwZXJzfGVufDB8fHx8MTY3ODU0Mjg2Mw&ixlib=rb-4.0.3&q=80&w=400" alt="Cabe Keriting Merah" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Cabe Keriting Merah (Organik)</h3>
+                    <p class="text-green-600 font-bold text-lg mb-4">Harga per kg</p>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Detail Produk
+                    </button>
+                </div>
+                <!-- Produk: Cabe Rawit Merah -->
+                <div class="card-product bg-white p-6 rounded-lg shadow-md hover:shadow-xl flex flex-col items-center">
+                    <img src="https://images.unsplash.com/photo-1587393853177-33887c2b6e16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjVlMjJ8MHwxfHNlYXJjaHwxfHxyZWQlMjBiaXJkJTIwY2hpbGxpJTIwcGVwcmVyJTIwZmFybXxlbnwwfHx8fDE2NzgyNTc4NDU&ixlib=rb-4.0.3&q=80&w=400" alt="Cabe Rawit Merah" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Cabe Rawit Merah (Organik)</h3>
+                    <p class="text-green-600 font-bold text-lg mb-4">Harga per kg</p>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Detail Produk
+                    </button>
+                </div>
+                <!-- Produk: Cabe Rawit Hijau -->
+                <div class="card-product bg-white p-6 rounded-lg shadow-md hover:shadow-xl flex flex-col items-center">
+                    <img src="https://images.unsplash.com/photo-1587393853177-33887c2b6e16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjVlMjJ8MHwxfHNlYXJjaHwxfHxncmVlbiUyMGNoaWxsaSUyMHBlcHBlcnN8ZW5wMHx8fHwxNjc4NTQyOTQ1&ixlib=rb-4.0.3&q=80&w=400" alt="Cabe Rawit Hijau" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Cabe Rawit Hijau (Organik)</h3>
+                    <p class="text-green-600 font-bold text-lg mb-4">Harga per kg</p>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Detail Produk
+                    </button>
+                </div>
+                <!-- Produk: Jagung -->
+                <div class="card-product bg-white p-6 rounded-lg shadow-md hover:shadow-xl flex flex-col items-center">
+                    <img src="https://images.unsplash.com/photo-1598263720706-0e3b9e4a9e1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjVlMjJ8MHwxfHNlYXJjaHwxfHxjY29ybiUyMG9uJTIwdGhlJTIwY29ifGVufDB8fHx8MTY3ODU0MzAwOA&ixlib=rb-4.0.3&q=80&w=400" alt="Jagung" class="w-full h-40 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Jagung (Organik)</h3>
+                    <p class="text-green-600 font-bold text-lg mb-4">Harga per kg</p>
+                    <button class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors duration-300">
+                        Detail Produk
+                    </button>
+                </div>
+            </div>
+            <a href="#" class="inline-block mt-12 bg-green-600 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-lg hover:bg-green-700 transition-colors duration-300">
+                Lihat Semua Produk
+            </a>
+        </div>
+    </section>
 
-# Create the file structure and write Home.jsx
-home_path = "/mnt/data/dapur-hijau/src/Home.jsx"
-os.makedirs(os.path.dirname(home_path), exist_ok=True)
+    <!-- Bagian Tentang Kami -->
+    <section id="tentang-kami" class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-8">Tentang Dapur Hijau</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-8">
+                Dapur Hijau berkomitmen untuk menyediakan sayuran organik segar langsung dari petani lokal terpercaya. Kami percaya bahwa makanan sehat adalah kunci hidup bahagia, dan kami berupaya keras untuk menghadirkan kualitas terbaik ke meja makan Anda.
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+                <img src="https://placehold.co/400x300/66BB6A/ffffff?text=Kebun+Organik" alt="Kebun Organik" class="w-full md:w-1/2 lg:w-1/3 rounded-lg shadow-lg">
+                <div class="text-left md:w-1/2 lg:w-2/3">
+                    <h3 class="text-2xl font-semibold mb-4">Visi Kami</h3>
+                    <p class="text-gray-700 mb-4">Menjadi penyedia sayuran organik terdepan yang mendukung gaya hidup sehat dan keberlanjutan lingkungan di Indonesia.</p>
+                    <h3 class="text-2xl font-semibold mb-4">Misi Kami</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>Menghubungkan petani lokal dengan konsumen secara langsung.</li>
+                        <li>Menyediakan sayuran segar, organik, dan bebas pestisida.</li>
+                        <li>Meningkatkan kesadaran masyarakat akan pentingnya konsumsi sayuran sehat.</li>
+                        <li>Mendukung praktik pertanian berkelanjutan.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
 
-with open(home_path, "w") as f:
-    f.write(react_code)
+    <!-- Bagian Testimoni -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12">Apa Kata Pelanggan Kami?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Testimoni 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-gray-700 italic mb-4">"Sayuran dari Dapur Hijau selalu segar dan berkualitas. Pengirimannya cepat, sangat membantu saya yang sibuk!"</p>
+                    <p class="font-semibold text-green-600">- Ibu Siti, Jakarta</p>
+                </div>
+                <!-- Testimoni 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-gray-700 italic mb-4">"Anak-anak jadi lebih suka makan sayur setelah mencoba produk dari Dapur Hijau. Rasanya beda, lebih manis dan renyah!"</p>
+                    <p class="font-semibold text-green-600">- Bapak Budi, Bandung</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-# Zip everything
-zip_output = "/mnt/data/dapur-hijau.zip"
-shutil.make_archive(zip_output.replace(".zip", ""), 'zip', "/mnt/data/dapur-hijau")
+    <!-- Bagian Kontak -->
+    <section id="kontak" class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-8">Hubungi Kami</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
+                Punya pertanyaan atau ingin tahu lebih banyak? Jangan ragu untuk menghubungi tim Dapur Hijau.
+            </p>
+            <div class="max-w-xl mx-auto bg-gray-50 p-8 rounded-lg shadow-md">
+                <form>
+                    <div class="mb-4 text-left">
+                        <label for="nama" class="block text-gray-700 text-sm font-bold mb-2">Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama" class="shadow appearance-none border rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Masukkan nama Anda">
+                    </div>
+                    <div class="mb-4 text-left">
+                        <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                        <input type="email" id="email" name="email" class="shadow appearance-none border rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Masukkan email Anda">
+                    </div>
+                    <div class="mb-6 text-left">
+                        <label for="pesan" class="block text-gray-700 text-sm font-bold mb-2">Pesan Anda</label>
+                        <textarea id="pesan" name="pesan" rows="5" class="shadow appearance-none border rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Tulis pesan Anda di sini..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary bg-green-600 text-white px-8 py-3 rounded-full text-lg font-semibold shadow-lg hover:shadow-xl w-full">
+                        Kirim Pesan
+                    </button>
+                </form>
+                <div class="mt-8 text-gray-700">
+                    <p class="mb-2"><strong>Telepon:</strong> +62 895-0930-9395</p>
+                    <p class="mb-2"><strong>Email:</strong> info@dapurhijau.com</p>
+                    <p><strong>Alamat:</strong> Jl. Simpang Galudra No 77, Cianjur, Indonesia</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-zip_output
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">&copy; 2025 Dapur Hijau. Semua Hak Dilindungi.</p>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Kebijakan Privasi</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Syarat & Ketentuan</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">FAQ</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
